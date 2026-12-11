@@ -291,6 +291,27 @@ final class TypeTest extends TestCase
                 'isSyndicationReader' => false,
                 'isTranscoder' => false,
             ],
+            [
+                'type' => 'AI Assistant',
+                'name' => 'AI Assistant',
+                'isBot' => true,
+                'isSyndicationReader' => false,
+                'isTranscoder' => false,
+            ],
+            [
+                'type' => 'AI Agent',
+                'name' => 'AI Agent',
+                'isBot' => true,
+                'isSyndicationReader' => false,
+                'isTranscoder' => false,
+            ],
+            [
+                'type' => 'AI Search Crawler',
+                'name' => 'AI Search Crawler',
+                'isBot' => true,
+                'isSyndicationReader' => false,
+                'isTranscoder' => false,
+            ],
         ];
     }
 }
