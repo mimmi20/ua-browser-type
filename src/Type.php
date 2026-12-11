@@ -75,6 +75,12 @@ enum Type: string implements TypeInterface
 
     case Unknown = 'unknown';
 
+    case AiAssistant = 'AI Assistant';
+
+    case AiAgent = 'AI Agent';
+
+    case AiSearchCrawler = 'AI Search Crawler';
+
     /**
      * @throws void
      *
@@ -111,6 +117,9 @@ enum Type: string implements TypeInterface
             'UseragentAnonymizer', 'useragent-anonymizer', 'Useragent Anonymizer' => self::UseragentAnonymizer,
             'Validator', 'validator' => self::Validator,
             'WapBrowser', 'wap-browser', 'Wap Browser' => self::WapBrowser,
+            'AiAssistant', 'AI Assistant', 'ai assistant' => self::AiAssistant,
+            'AiAgent', 'AI Agent', 'ai agent' => self::AiAgent,
+            'AiSearchCrawler', 'AI Search Crawler', 'ai search crawler' => self::AiSearchCrawler,
             default => self::Unknown,
         };
     }
@@ -153,6 +162,9 @@ enum Type: string implements TypeInterface
             self::SocialMediaAgent => 'Social Media Agent',
             self::UseragentAnonymizer => 'Useragent Anonymizer',
             self::WapBrowser => 'Wap Browser',
+            self::AiAgent => 'AI Agent',
+            self::AiAssistant => 'AI Assistant',
+            self::AiSearchCrawler => 'AI Search Crawler',
             default => $this->name,
         };
     }
@@ -166,7 +178,7 @@ enum Type: string implements TypeInterface
     public function isBot(): bool
     {
         return match ($this) {
-            self::Bot, self::BotSyndicationReader, self::BotTrancoder, self::Crawler, self::DownloadManager, self::LinkChecker, self::SearchBot, self::SearchEngine, self::SecurityChecker, self::SecuritySearchBot, self::SeoAnalytics, self::ServiceAgent, self::SiteMonitor, self::SocialMediaAgent, self::Tool, self::UseragentAnonymizer => true,
+            self::Bot, self::BotSyndicationReader, self::BotTrancoder, self::Crawler, self::DownloadManager, self::LinkChecker, self::SearchBot, self::SearchEngine, self::SecurityChecker, self::SecuritySearchBot, self::SeoAnalytics, self::ServiceAgent, self::SiteMonitor, self::SocialMediaAgent, self::Tool, self::UseragentAnonymizer, self::AiAssistant, self::AiAgent, self::AiSearchCrawler => true,
             default => false,
         };
     }
