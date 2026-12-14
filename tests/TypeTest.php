@@ -312,6 +312,13 @@ final class TypeTest extends TestCase
                 'isSyndicationReader' => false,
                 'isTranscoder' => false,
             ],
+            [
+                'type' => 'AI Data Scraper',
+                'name' => 'AI Data Scraper',
+                'isBot' => true,
+                'isSyndicationReader' => false,
+                'isTranscoder' => false,
+            ],
         ];
     }
 }

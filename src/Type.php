@@ -81,6 +81,8 @@ enum Type: string implements TypeInterface
 
     case AiSearchCrawler = 'AI Search Crawler';
 
+    case AiDataScraper = 'AI Data Scraper';
+
     /**
      * @throws void
      *
@@ -120,6 +122,7 @@ enum Type: string implements TypeInterface
             'AiAssistant', 'AI Assistant', 'ai assistant' => self::AiAssistant,
             'AiAgent', 'AI Agent', 'ai agent' => self::AiAgent,
             'AiSearchCrawler', 'AI Search Crawler', 'ai search crawler' => self::AiSearchCrawler,
+            'AiDataScraper', 'AI Data Scraper', 'ai data scraper' => self::AiDataScraper,
             default => self::Unknown,
         };
     }
@@ -165,6 +168,7 @@ enum Type: string implements TypeInterface
             self::AiAgent => 'AI Agent',
             self::AiAssistant => 'AI Assistant',
             self::AiSearchCrawler => 'AI Search Crawler',
+            self::AiDataScraper => 'AI Data Scraper',
             default => $this->name,
         };
     }
@@ -178,7 +182,7 @@ enum Type: string implements TypeInterface
     public function isBot(): bool
     {
         return match ($this) {
-            self::Bot, self::BotSyndicationReader, self::BotTrancoder, self::Crawler, self::DownloadManager, self::LinkChecker, self::SearchBot, self::SearchEngine, self::SecurityChecker, self::SecuritySearchBot, self::SeoAnalytics, self::ServiceAgent, self::SiteMonitor, self::SocialMediaAgent, self::Tool, self::UseragentAnonymizer, self::AiAssistant, self::AiAgent, self::AiSearchCrawler => true,
+            self::Bot, self::BotSyndicationReader, self::BotTrancoder, self::Crawler, self::DownloadManager, self::LinkChecker, self::SearchBot, self::SearchEngine, self::SecurityChecker, self::SecuritySearchBot, self::SeoAnalytics, self::ServiceAgent, self::SiteMonitor, self::SocialMediaAgent, self::Tool, self::UseragentAnonymizer, self::AiAssistant, self::AiAgent, self::AiSearchCrawler, self::AiDataScraper => true,
             default => false,
         };
     }
