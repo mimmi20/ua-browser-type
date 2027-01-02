@@ -15,6 +15,8 @@ namespace UaBrowserType;
 
 use Override;
 
+use function mb_strtolower;
+
 enum Type: string implements TypeInterface
 {
     case Application = 'application';
@@ -90,39 +92,43 @@ enum Type: string implements TypeInterface
      */
     public static function fromName(string | null $name): self
     {
-        return match ($name) {
-            'Application', 'application' => self::Application,
-            'Bot', 'bot' => self::Bot,
-            'BotSyndicationReader', 'bot-syndication-reader' => self::BotSyndicationReader,
-            'BotTrancoder', 'bot-trancoder' => self::BotTrancoder,
-            'Browser', 'browser' => self::Browser,
-            'Crawler', 'crawler' => self::Crawler,
-            'DownloadManager', 'download-managers', 'Download Manager' => self::DownloadManager,
-            'EmailClient', 'email-client', 'Email Client' => self::EmailClient,
-            'FeedReader', 'feed-reader', 'Feed Reader' => self::FeedReader,
-            'Library', 'library' => self::Library,
-            'LinkChecker', 'link-checker', 'Link Checker' => self::LinkChecker,
-            'MobileApplication', 'mobile-application', 'Mobile Application' => self::MobileApplication,
-            'MultimediaPlayer', 'multimedia-player', 'Multimedia Player' => self::MultimediaPlayer,
-            'OfflineBrowser', 'offline-browser', 'Offline Browser' => self::OfflineBrowser,
-            'Pim', 'pim', 'Personal Information Manager' => self::Pim,
-            'SearchBot', 'search-bot', 'Search Bot' => self::SearchBot,
-            'SearchEngine', 'search-engine', 'Search Engine' => self::SearchEngine,
-            'SecurityChecker', 'security-checker', 'Security Checker' => self::SecurityChecker,
-            'SecuritySearchBot', 'security-search-bot', 'Security Search Bot' => self::SecuritySearchBot,
-            'SeoAnalytics', 'seo-analytics', 'SEO & Analytics' => self::SeoAnalytics,
-            'ServiceAgent', 'service-agent', 'Service Agent' => self::ServiceAgent,
-            'SiteMonitor', 'site-monitor', 'Site Monitor' => self::SiteMonitor,
-            'SocialMediaAgent', 'social-media-agent', 'Social Media Agent' => self::SocialMediaAgent,
-            'Tool', 'tool' => self::Tool,
-            'Transcoder', 'transcoder' => self::Transcoder,
-            'UseragentAnonymizer', 'useragent-anonymizer', 'Useragent Anonymizer' => self::UseragentAnonymizer,
-            'Validator', 'validator' => self::Validator,
-            'WapBrowser', 'wap-browser', 'Wap Browser' => self::WapBrowser,
-            'AiAssistant', 'AI Assistant', 'ai assistant' => self::AiAssistant,
-            'AiAgent', 'AI Agent', 'ai agent' => self::AiAgent,
-            'AiSearchCrawler', 'AI Search Crawler', 'ai search crawler' => self::AiSearchCrawler,
-            'AiDataScraper', 'AI Data Scraper', 'ai data scraper' => self::AiDataScraper,
+        if ($name === null) {
+            return self::Unknown;
+        }
+
+        return match (mb_strtolower($name)) {
+            'application', 'inapp', 'app' => self::Application,
+            'bot', 'fetcher', 'robot', 'bot/crawler' => self::Bot,
+            'botsyndicationreader', 'bot-syndication-reader' => self::BotSyndicationReader,
+            'bottrancoder', 'bot-trancoder' => self::BotTrancoder,
+            'browser', 'browser:text', 'mobile', 'mobile browser' => self::Browser,
+            'crawler' => self::Crawler,
+            'downloadmanager', 'download-managers', 'download manager', 'app:download' => self::DownloadManager,
+            'emailclient', 'email-client', 'email client', 'email', 'app:email' => self::EmailClient,
+            'feedreader', 'feed-reader', 'feed reader', 'app:feedreader', 'rss reader', 'feed fetcher', 'feed parser' => self::FeedReader,
+            'library' => self::Library,
+            'linkchecker', 'link-checker', 'link checker' => self::LinkChecker,
+            'mobileapplication', 'mobile-application', 'mobile application', 'mobile app' => self::MobileApplication,
+            'multimediaplayer', 'multimedia-player', 'multimedia player', 'app:mediaplayer', 'mediaplayer' => self::MultimediaPlayer,
+            'offlinebrowser', 'offline-browser', 'offline browser', 'read-it-later service' => self::OfflineBrowser,
+            'pim', 'personal information manager' => self::Pim,
+            'searchbot', 'search-bot', 'search bot' => self::SearchBot,
+            'searchengine', 'search-engine', 'search engine' => self::SearchEngine,
+            'securitychecker', 'security-checker', 'security checker' => self::SecurityChecker,
+            'securitysearchbot', 'security-search-bot', 'security search bot' => self::SecuritySearchBot,
+            'seoanalytics', 'seo-analytics', 'seo & analytics' => self::SeoAnalytics,
+            'serviceagent', 'service-agent', 'service agent', 'service bot' => self::ServiceAgent,
+            'sitemonitor', 'site-monitor', 'site monitor', 'network monitor' => self::SiteMonitor,
+            'socialmediaagent', 'social-media-agent', 'social media agent' => self::SocialMediaAgent,
+            'tool', 'cli', 'search tools', 'benchmark' => self::Tool,
+            'transcoder' => self::Transcoder,
+            'useragentanonymizer', 'useragent-anonymizer', 'useragent anonymizer' => self::UseragentAnonymizer,
+            'validator' => self::Validator,
+            'wapbrowser', 'wap-browser', 'wap browser' => self::WapBrowser,
+            'aiassistant', 'ai assistant', 'ai-assistant' => self::AiAssistant,
+            'aiagent', 'ai agent', 'ai-crawler' => self::AiAgent,
+            'aisearchcrawler', 'ai search crawler', 'ai-search' => self::AiSearchCrawler,
+            'aidatascraper', 'ai data scraper' => self::AiDataScraper,
             default => self::Unknown,
         };
     }
