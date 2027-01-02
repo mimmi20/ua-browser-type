@@ -14,6 +14,7 @@ declare(strict_types = 1);
 namespace UaBrowserType;
 
 use Override;
+
 use function mb_strtolower;
 
 enum Type: string implements TypeInterface
@@ -91,6 +92,10 @@ enum Type: string implements TypeInterface
      */
     public static function fromName(string | null $name): self
     {
+        if ($name === null) {
+            return self::Unknown;
+        }
+
         return match (mb_strtolower($name)) {
             'application', 'inapp', 'app' => self::Application,
             'bot', 'fetcher', 'robot', 'bot/crawler' => self::Bot,
